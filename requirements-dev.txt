@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest==9.2.0
+ruff==0.17.7
+# Pillow generates the test images; the app itself does not use it.
+Pillow==13.0.0
