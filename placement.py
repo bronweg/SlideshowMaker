@@ -141,7 +141,7 @@ def create_slideshow(images_path_dir: str, audio_path: str, output_mp4_path: str
 
     video_output = ffmpeg.output(
         images_audio, output_mp4_path,
-        **{'c:v': 'libx264', 'pix_fmt': 'yuv420p', 'color_range': 'pc', 'c:a': 'aac', 'r': 1}
+        **{'c:v': 'libx264', 'pix_fmt': 'yuv420p', 'color_range': 'pc', 'c:a': 'aac', 'r': 1, 't': audio_length}
     ).overwrite_output()
 
     with get_progress_listener(audio_length, progress_callback) as progress_socket:
